@@ -1,0 +1,74 @@
+{
+  "dataset": "Sintético autoral; não representa desempenho em fotos reais",
+  "repetitions": 10,
+  "warmup": 1,
+  "config": {
+    "hue": 60,
+    "tolerance": 20,
+    "saturation": 80,
+    "value": 50,
+    "min_area": 150,
+    "max_side": 1000,
+    "blur": 5,
+    "morphology": 3,
+    "alpha": 0.35
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5"
+  },
+  "cases": [
+    {
+      "case": "baseline.png",
+      "iou": 1.0,
+      "dice": 1.0,
+      "expected_count": 3,
+      "detected_count": 3,
+      "count_absolute_error": 0,
+      "latency_median_ms": 20.463549500163936,
+      "latency_p95_ms": 27.280569550021024
+    },
+    {
+      "case": "noise.png",
+      "iou": 0.9983575085324232,
+      "dice": 0.9991780792673164,
+      "expected_count": 3,
+      "detected_count": 3,
+      "count_absolute_error": 0,
+      "latency_median_ms": 15.407549999508774,
+      "latency_p95_ms": 17.968754549565347
+    },
+    {
+      "case": "touching.png",
+      "iou": 0.9999127171161735,
+      "dice": 0.9999563566534282,
+      "expected_count": 3,
+      "detected_count": 2,
+      "count_absolute_error": 1,
+      "latency_median_ms": 13.045999499809113,
+      "latency_p95_ms": 14.283985000565735
+    },
+    {
+      "case": "dark.png",
+      "iou": 0.6194047390124565,
+      "dice": 0.7649782961487208,
+      "expected_count": 3,
+      "detected_count": 2,
+      "count_absolute_error": 1,
+      "latency_median_ms": 10.39019949894282,
+      "latency_p95_ms": 13.061859999925217
+    },
+    {
+      "case": "empty.png",
+      "iou": 1.0,
+      "dice": 1.0,
+      "expected_count": 0,
+      "detected_count": 0,
+      "count_absolute_error": 0,
+      "latency_median_ms": 6.165600000713312,
+      "latency_p95_ms": 7.530479450451821
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "image": "baseline.png",
+    "mask": "baseline_mask.png",
+    "title": "01 • Objetos separados",
+    "description": "Cena sintética: três objetos verdes e dois distratores. Referência exata; não é fotografia.",
+    "expected_count": 3
+  },
+  {
+    "image": "noise.png",
+    "mask": "noise_mask.png",
+    "title": "02 • Ruído de aquisição",
+    "description": "Mesma cena com ruído gaussiano determinístico para testar a suavização.",
+    "expected_count": 3
+  },
+  {
+    "image": "touching.png",
+    "mask": "touching_mask.png",
+    "title": "03 • Falha: objetos encostados",
+    "description": "Três objetos verdes, dois encostados. A segmentação por componentes tende a subcontar.",
+    "expected_count": 3
+  },
+  {
+    "image": "dark.png",
+    "mask": "dark_mask.png",
+    "title": "04 • Falha: baixa iluminação",
+    "description": "Um objeto verde está abaixo do brilho mínimo padrão; a referência ainda inclui os três.",
+    "expected_count": 3
+  },
+  {
+    "image": "empty.png",
+    "mask": "empty_mask.png",
+    "title": "05 • Sem objetos verdes",
+    "description": "Somente distratores: avalia o comportamento sem detecções.",
+    "expected_count": 0
+  }
+]

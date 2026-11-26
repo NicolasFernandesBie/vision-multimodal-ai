@@ -1,0 +1,18 @@
+/* Apenas apresentação; widgets e acessibilidade permanecem nativos. */
+.stApp { background: #f5f7fa; }
+[data-testid="stSidebar"] { background: #ffffff; border-right: 1px solid #e2e8f0; }
+.block-container { padding-top: 2.1rem; padding-bottom: 2rem; max-width: 1540px; }
+[data-testid="stHeader"] { background: #f5f7fa; }
+.hero { background: #102b32; border-radius: 18px; padding: 28px 32px; margin-bottom: 24px; color: #f3faf8; }
+.hero .eyebrow { color: #70ddc1; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.hero h1 { color: #fff; font-size: clamp(28px, 3vw, 40px); padding: 10px 0 8px; margin: 0; letter-spacing: -.035em; }
+.hero p { color: #c4d7d9; max-width: 760px; line-height: 1.65; margin: 0; }
+[data-testid="stMetric"] { background: #fff; border: 1px solid #e1e7ee; border-radius: 12px; padding: 16px 20px; }
+[data-testid="stMetricLabel"] { color: #64748b; }
+[data-testid="stMetricValue"] { color: #163d43; }
+[data-testid="stTabs"] [role="tablist"] { gap: 24px; }
+[data-testid="stTabs"] [role="tab"] { font-weight: 600; }
+[data-testid="stVerticalBlockBorderWrapper"] > div { border-radius: 12px; }
+[data-testid="stImage"] img { border-radius: 10px; }
+.footer { border-top: 1px solid #dce4e9; margin-top: 28px; padding-top: 18px; font-size: 12px; color: #64748b; }
+@media(max-width: 760px) { .hero { padding: 22px; } .block-container { padding-top: 1.5rem; } }
