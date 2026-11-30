@@ -6,7 +6,7 @@ import av
 import numpy as np
 import pytest
 
-from src.live_camera import LiveCamera
+from src.live_camera import CentroidTracker, LiveCamera
 from src.pipeline import Config, decode_image
 
 
@@ -64,3 +64,15 @@ def test_live_parameters_update_and_bad_frame_does_not_crash():
     assert state.process(invalid) is invalid
     with pytest.raises(ValueError, match='Não foi possível'):
         state.snapshot()
+
+
+def test_centroid_tracker_preserves_id_and_builds_trail():
+    tracker = CentroidTracker(max_distance=40.0, smoothing=0.5)
+    t1 = tracker.update([[50.0, 50.0]])
+    t2 = tracker.update([[60.0, 50.0]])
+    t3 = tracker.update([[70.0, 50.0]])
+    assert list(t1.keys()) == [1]
+    assert list(t2.keys()) == [1]
+    assert list(t3.keys()) == [1]
+    assert len(t3[1]) == 3
+    assert t2[1][-1][0] == 55  # EMA 0.5 * 60 + 0.5 * 50

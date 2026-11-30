@@ -1,18 +1,310 @@
-/* Apenas apresentação; widgets e acessibilidade permanecem nativos. */
-.stApp { background: #f5f7fa; }
-[data-testid="stSidebar"] { background: #ffffff; border-right: 1px solid #e2e8f0; }
-.block-container { padding-top: 2.1rem; padding-bottom: 2rem; max-width: 1540px; }
-[data-testid="stHeader"] { background: #f5f7fa; }
-.hero { background: #102b32; border-radius: 18px; padding: 28px 32px; margin-bottom: 24px; color: #f3faf8; }
-.hero .eyebrow { color: #70ddc1; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.hero h1 { color: #fff; font-size: clamp(28px, 3vw, 40px); padding: 10px 0 8px; margin: 0; letter-spacing: -.035em; }
-.hero p { color: #c4d7d9; max-width: 760px; line-height: 1.65; margin: 0; }
-[data-testid="stMetric"] { background: #fff; border: 1px solid #e1e7ee; border-radius: 12px; padding: 16px 20px; }
-[data-testid="stMetricLabel"] { color: #64748b; }
-[data-testid="stMetricValue"] { color: #163d43; }
-[data-testid="stTabs"] [role="tablist"] { gap: 24px; }
-[data-testid="stTabs"] [role="tab"] { font-weight: 600; }
-[data-testid="stVerticalBlockBorderWrapper"] > div { border-radius: 12px; }
-[data-testid="stImage"] img { border-radius: 10px; }
-.footer { border-top: 1px solid #dce4e9; margin-top: 28px; padding-top: 18px; font-size: 12px; color: #64748b; }
-@media(max-width: 760px) { .hero { padding: 22px; } .block-container { padding-top: 1.5rem; } }
+/* ColorCount Studio — Estilo minimalista neutro. Widgets e acessibilidade permanecem nativos. */
+
+:root {
+    --bg-canvas: #FAFAFA;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F4F4F5;
+    --border-hairline: #E4E4E7;
+    --border-strong: #D4D4D8;
+    --ink-primary: #18181B;
+    --ink-secondary: #52525B;
+    --ink-muted: #71717A;
+    --accent: #18181B;
+    --accent-hover: #27272A;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+}
+
+.stApp {
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+[data-testid="stHeader"] {
+    background: rgba(250, 250, 250, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    max-width: 1440px;
+}
+
+/* Título compacto */
+.app-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+/* Barra de entrada destacada */
+[class*="st-key-card_source"] [data-testid="stRadio"] > div[role="radiogroup"] {
+    gap: 8px;
+}
+
+[class*="st-key-card_source"] [data-testid="stRadio"] label {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+[class*="st-key-card_source"] [data-testid="stRadio"] label:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-subtle);
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-hairline);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.25rem;
+}
+
+.sidebar-brand {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.sidebar-brand-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+}
+
+.sidebar-brand-sub {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 2px;
+}
+
+/* Preview da cor alvo na sidebar */
+.color-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    margin: -4px 0 10px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.color-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+}
+
+/* Tipografia */
+h2, h3, [data-testid="stSubheader"] {
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--ink-muted);
+}
+
+/* Cards de métricas */
+[data-testid="stMetric"] {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    transition: border-color 0.15s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: var(--border-strong);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+/* Superfícies de trabalho */
+[class*="st-key-card_"] {
+    background: var(--bg-surface);
+    border-color: var(--border-hairline) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] > div {
+    border-radius: var(--radius-md);
+}
+
+/* Abas */
+[data-testid="stTabs"] [role="tablist"] {
+    gap: 24px;
+    border-bottom: 1px solid var(--border-hairline);
+    padding-bottom: 0;
+}
+
+[data-testid="stTabs"] [role="tab"] {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    padding: 8px 2px;
+}
+
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+    color: var(--ink-primary);
+    font-weight: 600;
+}
+
+/* Botões */
+.stButton > button,
+.stDownloadButton > button,
+[data-testid="stFormSubmitButton"] > button {
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 14px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.stButton > button[kind="primary"],
+[data-testid="stFormSubmitButton"] > button[kind="primary"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+}
+
+.stButton > button[kind="primary"]:hover:not(:disabled),
+[data-testid="stFormSubmitButton"] > button[kind="primary"]:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.stButton > button[kind="secondary"],
+.stDownloadButton > button {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    color: var(--ink-primary);
+}
+
+.stButton > button[kind="secondary"]:hover:not(:disabled),
+.stDownloadButton > button:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+}
+
+/* Expanders */
+[data-testid="stExpander"] {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+}
+
+[data-testid="stExpander"] summary {
+    font-weight: 500;
+    color: var(--ink-primary);
+}
+
+/* Imagens e barra de legenda */
+[data-testid="stImage"] img {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hairline);
+}
+
+.legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 7px 12px;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--ink-secondary);
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.legend-meta {
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Cabeçalho das etapas do pipeline */
+.stage-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.stage-num {
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+    background: var(--bg-subtle);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.stage-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+@media (max-width: 760px) {
+    .block-container {
+        padding-top: 1rem;
+    }
+}

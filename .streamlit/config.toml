@@ -1,7 +1,13 @@
 [browser]
 gatherUsageStats = false
+
 [server]
 maxUploadSize = 25
+
 [theme]
 base = "light"
-primaryColor = "#00866A"
+primaryColor = "#18181B"
+backgroundColor = "#FAFAFA"
+secondaryBackgroundColor = "#F4F4F5"
+textColor = "#18181B"
+font = "sans serif"
